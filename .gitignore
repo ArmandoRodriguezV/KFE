@@ -1,3 +1,5 @@
 Esquemas
 node_modules
 *.env
+
+*.txt

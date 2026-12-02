@@ -3,7 +3,7 @@ import type { AddNewProductUc } from "../application/AddNewProdcutUc.js";
 import type { GetAllProductsUc } from "../application/GetAllProductsUc.js";
 import type { GetProductByIdYc } from "../application/GetProductByIdUc.js";
 
-export class ManagerialController {
+export class ProductController {
     constructor(
         private addNewProductUc: AddNewProductUc,
         private getAllProductsUc: GetAllProductsUc,

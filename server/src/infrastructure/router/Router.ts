@@ -1,8 +1,8 @@
 import { Router } from "express";
-import managerialRouter from "../../modules/managerial/infrastructure/ManagerialRouter.js";
+import productRouter from "../../modules/managerial/infrastructure/ProductRouter.js";
 
 const router = Router();
 
-router.use('/managerial', managerialRouter);
+router.use('/product', productRouter);
 
 export default router;
