@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import type { AddNewProductUc } from "../application/AddNewProdcutUc.js";
-import type { GetAllProductsUc } from "../application/GetAllProductsUc.js";
-import type { GetProductByIdYc } from "../application/GetProductByIdUc.js";
+import type { AddNewProductUc } from "../../application/AddNewProdcutUc.js";
+import type { GetAllProductsUc } from "../../application/GetAllProductsUc.js";
+import type { GetProductByIdYc } from "../../application/GetProductByIdUc.js";
 
 export class ProductController {
     constructor(

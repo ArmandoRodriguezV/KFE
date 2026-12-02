@@ -1,21 +1,39 @@
-import { AddNewProductUc } from "../../modules/managerial/application/AddNewProdcutUc.js";
-import { GetAllProductsUc } from "../../modules/managerial/application/GetAllProductsUc.js";
-import { GetProductByIdYc } from "../../modules/managerial/application/GetProductByIdUc.js";
-import { ProductController } from "../../modules/managerial/infrastructure/ProductController.js";
-import { ProductRepositoryMySQL } from "../../modules/managerial/infrastructure/ProductRepositoryMySQL.js";
+import { AddNewProductUc } from "../../modules/product/application/AddNewProdcutUc.js";
+import { GetAllProductsUc } from "../../modules/product/application/GetAllProductsUc.js";
+import { GetProductByIdYc } from "../../modules/product/application/GetProductByIdUc.js";
+import { ProductController } from "../../modules/product/infrastructure/http/ProductController.js";
+import { ProductRepositoryMySQL } from "../../modules/product/infrastructure/persistence/ProductRepositoryMySQL.js";
+import { LoginUc } from "../../modules/user/application/LoginUc.js";
+import { RegisterUc } from "../../modules/user/application/RegisterUc.js";
+import { ValidateSessionUc } from "../../modules/user/application/ValidateSessionUc.js";
+import { UserController } from "../../modules/user/infrastructure/http/UserController.js";
+import { UserRepositoryMySQL } from "../../modules/user/infrastructure/persistence/UserRepositoryMySQL.js";
+import { Auth } from "../../modules/user/infrastructure/security/Auth.js";
 
 // Repositories
 const productRepo = new ProductRepositoryMySQL();
+const userRepo = new UserRepositoryMySQL();
 
 // Use Cases
+/* ====== Product ====== */
 const addNewProductUc = new AddNewProductUc(productRepo);
 const getAllProductsUc = new GetAllProductsUc(productRepo);
 const getProductById = new GetProductByIdYc(productRepo);
 
+/* ====== Auth ====== */
+const validateSessionUc = new ValidateSessionUc(userRepo);
+const loginUc = new LoginUc(userRepo);
+const registerUc = new RegisterUc(userRepo);
+
 // Controllers
 const productController = new ProductController(addNewProductUc, getAllProductsUc, getProductById);
 
+const userController = new UserController(loginUc, registerUc);
+const auth = new Auth(validateSessionUc);
+
 // Exports
 export {
-    productController
+    productController,
+    userController,
+    auth
 }

@@ -1,6 +1,5 @@
 import { Router } from "express";
-import { productController } from '../../../infrastructure/DI/DI.js';
-
+import { productController } from '../../../../infrastructure/DI/DI.js'
 const productRouter = Router();
 
 productRouter.post('/add', productController.addNewProduct);
