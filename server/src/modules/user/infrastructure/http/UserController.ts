@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import type { LoginUc } from "../../application/LoginUc.js";
 import type { RegisterUc } from "../../application/RegisterUc.js";
+import { apiResponse } from "../../../../infrastructure/responses/Responses.js";
 
 export class UserController {
     constructor(
@@ -11,10 +12,12 @@ export class UserController {
     register = async (req: Request, res: Response) => {
         try {
             const { username, password, rol, name } = req.body;
-            await this.registerUc.exec({ name, password, rol, username });
-            return res.status(200).json({ message: 'usuario creado satisfactoriamente' })
+            const token = await this.registerUc.exec({ name, password, rol, username });
+            if (!token) return;
+
+            return res.status(200).json(apiResponse.success("Usuario registrado satisfactoriamente", { token }))
         } catch (err) {
-            return res.status(500).json({ message: err })
+            return res.status(500).json(apiResponse.error((err as Error).message));
         }
     }
 
@@ -22,12 +25,11 @@ export class UserController {
         try {
             const { username, password } = req.body;
             const token = await this.loginUc.exec(username, password);
-            if (!token) return res.status(401).json({ message: 'credenciales invalidas' });
+            if (!token) return res.status(401).json(apiResponse.warning("Credenciales invalidas", 401));
 
-            return res.status(200).json({ message: 'Login', token });
+            return res.status(200).json(apiResponse.success("Login", { token }));
         } catch (err) {
-            console.error(err)
-            return res.status(500).json({ message: err });
+            return res.status(500).json(apiResponse.error((err as Error).message));
         }
     }
 }

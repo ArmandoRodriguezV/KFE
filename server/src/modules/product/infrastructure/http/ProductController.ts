@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import type { AddNewProductUc } from "../../application/AddNewProdcutUc.js";
 import type { GetAllProductsUc } from "../../application/GetAllProductsUc.js";
 import type { GetProductByIdYc } from "../../application/GetProductByIdUc.js";
+import { apiResponse } from '../../../../infrastructure/responses/Responses.js';
 
 export class ProductController {
     constructor(
@@ -14,18 +15,18 @@ export class ProductController {
         try {
             const { name, description, price } = req.body;
             await this.addNewProductUc.exec(name, description, price);
-            return res.status(200).json({ message: "Producto añadido satisfactoriamente" });
+            return res.status(200).json(apiResponse.success("Producto agregado"));
         } catch (err) {
-            return res.status(500).json({ message: err });
+            return res.status(500).json(apiResponse.error((err as Error).message));
         }
     }
 
     getAllProducts = async (_req: Request, res: Response) => {
         try {
             const products = await this.getAllProductsUc.exec();
-            return res.status(200).json({ payload: products });
+            return res.status(200).json(apiResponse.success("", products));
         } catch (err) {
-            return res.status(500).json({ message: err });
+            return res.status(500).json(apiResponse.error((err as Error).message));
         }
     }
 
@@ -33,9 +34,9 @@ export class ProductController {
         try {
             const { id } = req.query;
             const product = await this.getProductByIdUc.exec(Number(id));
-            return res.status(200).json({ payload: product });
+            return res.status(200).json(apiResponse.success("", product));
         } catch (err) {
-            return res.status(500).json({ message: err });
+            return res.status(500).json(apiResponse.error((err as Error).message));
         }
     }
 }

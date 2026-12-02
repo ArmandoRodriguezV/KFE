@@ -9,8 +9,11 @@ export class Auth {
     async handle(req: Request, res: Response, next: NextFunction) {
         try {
             const authHeader = req.headers.authorization;
+
             if (!authHeader) return res.status(401).json({ message: "Sin autorización" });
+
             const token = authHeader.replace("Bearer ", "");
+
             const user = await this.validateSessionUc.exec(token);
 
             if (!user) return res.status(401).json({ message: "Sin autorización" });

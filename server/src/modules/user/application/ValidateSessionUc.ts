@@ -11,6 +11,8 @@ export class ValidateSessionUc {
         if (!user.state) return;
         if (!user.token) return;
 
+        delete user.hash;
+
         return user;
     }
 }

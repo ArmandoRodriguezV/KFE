@@ -25,6 +25,7 @@ export class UserRepositoryMySQL implements UserRepository {
             SET token = ?
             WHERE username = ?
             `, [newToken, username]);
+
         return rows[0];
     }
 

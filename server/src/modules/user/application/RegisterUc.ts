@@ -19,5 +19,7 @@ export class RegisterUc {
         }
 
         await this.userRepo.registerUser(payload);
+        const user = await this.userRepo.getUserByUsername(payload.username!);
+        return user?.token;
     }
 }
