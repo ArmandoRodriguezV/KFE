@@ -18,6 +18,7 @@ export default function Login() {
 
     return (
         <form onSubmit={handleSubmit(handle)} className='Login form'>
+            <p className='logo'>KFE</p>
             <Input
                 type='text'
                 label='Nombre de usuario'
@@ -31,7 +32,7 @@ export default function Login() {
                 register={register('password', { required: "Se requiere este campo" })}
                 error={errors.password}
             />
-            <button type='submit'>send</button>
+            <button className='submit-btn' type='submit'>Iniciar sesión</button>
         </form>
     );
 }

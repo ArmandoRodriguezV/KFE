@@ -1,9 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&display=swap');
 
 * {
   padding: 0;
   margin: 0;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Montserrat Alternates', serif;
+  color: var(--primary-text-color);
+}
+
+:root {
+  --color-1: #262626;
+  --color-2: #a13942;
+  --color-3: #dfdfdf;
 }
 
 main {
@@ -11,11 +18,23 @@ main {
   height: 100vh;
   display: flex;
   align-items: center;
+  background: var(--color-1);
+  color: var(--color-3);
   justify-content: center;
 }
 
 .form {
   border-radius: 10px;
-  border: 1px solid #8f8f8f;
+  background: var(--color-2);
   padding: 20px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: var(--color-4);
+  background: var(--color-2);
 }
