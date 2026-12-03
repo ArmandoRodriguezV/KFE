@@ -3,6 +3,7 @@ import { GetAllProductsUc } from "../../modules/product/application/GetAllProduc
 import { GetProductByIdYc } from "../../modules/product/application/GetProductByIdUc.js";
 import { ProductController } from "../../modules/product/infrastructure/http/ProductController.js";
 import { ProductRepositoryMySQL } from "../../modules/product/infrastructure/persistence/ProductRepositoryMySQL.js";
+import { GetUserByUsernameUc } from "../../modules/user/application/GetUserByUsernameUc.js";
 import { LoginUc } from "../../modules/user/application/LoginUc.js";
 import { RegisterUc } from "../../modules/user/application/RegisterUc.js";
 import { ValidateSessionUc } from "../../modules/user/application/ValidateSessionUc.js";
@@ -24,11 +25,13 @@ const getProductById = new GetProductByIdYc(productRepo);
 const validateSessionUc = new ValidateSessionUc(userRepo);
 const loginUc = new LoginUc(userRepo);
 const registerUc = new RegisterUc(userRepo);
+/* ====== USER ====== */
+const getUserByUsernameUc = new GetUserByUsernameUc(userRepo);
 
 // Controllers
 const productController = new ProductController(addNewProductUc, getAllProductsUc, getProductById);
 
-const userController = new UserController(loginUc, registerUc);
+const userController = new UserController(loginUc, registerUc, getUserByUsernameUc);
 const auth = new Auth(validateSessionUc);
 
 // Exports

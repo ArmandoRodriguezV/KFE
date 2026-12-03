@@ -27,7 +27,7 @@ export default function Input(props: IInput) {
     return (
         <div className='Input'>
             {props.label && <p className='label'>{props.label}</p>}
-            <div className='Input-component' style={{ borderColor: existError && "#ff4940" }}>
+            <div className='Input-component' style={{ borderColor: existError && "var(--error)" }}>
                 <input
                     {...props.register}
                     type={initType}
@@ -35,7 +35,7 @@ export default function Input(props: IInput) {
                 />
                 {
                     isPassword &&
-                    <div className='show' onClick={handle}>
+                    <div className='show' style={{ color: existError && "var(--error)" }} onClick={handle}>
                         {show ? <FaRegEye /> : <FaRegEyeSlash />}
                     </div>
                 }

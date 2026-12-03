@@ -12,3 +12,4 @@
 |-|-|-|
 |POST| /user/login | Le da accessos a un usuario en especifico a partir de un token |
 |POST| /user/register | Genera un usuario nuevo|
+|GET| /user/find?username=(username) | Regresa información de un usuario |

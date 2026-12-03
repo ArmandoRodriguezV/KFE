@@ -1,5 +1,4 @@
-Esquemas
 node_modules
 *.env
-
+*.sh
 *.txt

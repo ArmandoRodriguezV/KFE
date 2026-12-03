@@ -1,0 +1,20 @@
+.SideBar {
+    height: calc(100% - 20px);
+    width: 60px;
+    padding: 10px;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    background: var(--color-2);
+
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-direction: column;
+    gap: 10px;
+
+    transition: .3s;
+}
+
+.SideBar.open {
+    width: 20%;
+}

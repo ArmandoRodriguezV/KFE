@@ -1,19 +1,26 @@
-import './Login.css';
+import './LoginForm.css';
 import { useForm } from 'react-hook-form';
 import Input from '../Input/Input';
 import { modules } from '../../../infrastructure/DI/DI';
+import { useNavigate } from 'react-router-dom';
+import { Router } from '../../../infrastructure/router/Router';
+import { useProfile } from '../../../infrastructure/contexts/ProfileContext';
 
 interface ILoginForm {
     username: string;
     password: string;
 }
 
-export default function Login() {
+export default function LoginForm() {
+    const nav = useNavigate();
+    const profile = useProfile();
     const { register, handleSubmit, formState: { errors } } = useForm<ILoginForm>();
 
     const handle = async (data: ILoginForm) => {
         const resp = await modules.user.loginUc.exec(data.username, data.password);
-        console.log(resp);
+        const user = await modules.user.getProfileUc.exec();
+        profile?.setUser(user.payload);
+        if (resp) nav(Router.HOME);
     }
 
     return (

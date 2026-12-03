@@ -1,3 +1,4 @@
+import { GetProfileUc } from "../../application/user/GetProfileUc";
 import { LoginUc } from "../../application/user/LoginUc";
 import { UserRepositoryImpl } from "../modules/user/UserRepositoryImpl";
 
@@ -6,9 +7,11 @@ const userRepo = new UserRepositoryImpl();
 
 // Use cases
 const loginUc = new LoginUc(userRepo);
+const getProfileUc = new GetProfileUc(userRepo);
 
 export const modules = {
     user: {
-        loginUc
+        loginUc,
+        getProfileUc
     }
 }

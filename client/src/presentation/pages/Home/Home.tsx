@@ -1,10 +1,13 @@
 import './Home.css';
-import Login from '../../components/Login/Login';
+import SideBar from '../../components/SideBar/SideBar';
 
 export default function Home() {
     return (
         <main>
-            <Login />
+            <SideBar />
+            <div className='area'>
+
+            </div>
         </main>
     );
 }

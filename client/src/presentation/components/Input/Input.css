@@ -13,7 +13,7 @@
     }
 
     .errorMsg {
-        color: #ff4940;
+        color: var(--error);
         font-size: 0.9rem;
     }
 }
@@ -32,6 +32,13 @@
         outline: none;
         border: none;
         background: none;
+        color: #ffffffad;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    input::placeholder {
+        color: #ffffff44;
     }
 
     .show {

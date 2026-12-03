@@ -11,6 +11,11 @@
   --color-1: #262626;
   --color-2: #a13942;
   --color-3: #dfdfdf;
+
+  /* states */
+  --success: #68ff68;
+  --war: #d4d42a;
+  --error: #ff6161;
 }
 
 main {
@@ -35,6 +40,13 @@ main {
   border-radius: 10px;
   border: none;
   cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
   color: var(--color-4);
-  background: var(--color-2);
+  background: none;
+}
+
+.area {
+  width: 100%;
+  height: 100%;
 }

@@ -7,4 +7,9 @@ export class UserRepositoryImpl implements UserRepository {
         const { data } = await api.post('/user/login', { username, password });
         return data;
     }
+
+    async getProfile(): Promise<ApiResponse> {
+        const { data } = await api.get('/user/profile');
+        return data;
+    }
 }
