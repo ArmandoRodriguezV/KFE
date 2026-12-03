@@ -18,3 +18,8 @@
 .SideBar.open {
     width: 20%;
 }
+
+.SideBar .main-buttons {
+    width: 100%;
+    height: 80%;
+}

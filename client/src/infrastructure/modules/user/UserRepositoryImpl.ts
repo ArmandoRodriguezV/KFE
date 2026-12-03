@@ -12,4 +12,9 @@ export class UserRepositoryImpl implements UserRepository {
         const { data } = await api.get('/user/profile');
         return data;
     }
+
+    async logout(): Promise<ApiResponse> {
+        const { data } = await api.delete('/user/logout');
+        return data;
+    }
 }

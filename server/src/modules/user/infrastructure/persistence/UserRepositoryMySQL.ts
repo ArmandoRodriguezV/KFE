@@ -35,4 +35,12 @@ export class UserRepositoryMySQL implements UserRepository {
             VALUES (?, ?, ?, ?, ?)    
             `, [user.username, user.name, user.hash, user.token, user.rol]);
     }
+
+    async removeToken(username: string): Promise<void> {
+        await db.execute(`
+            UPDATE user
+            SET token = NULL
+            WHERE username = ?
+            `, [username]);
+    }
 }

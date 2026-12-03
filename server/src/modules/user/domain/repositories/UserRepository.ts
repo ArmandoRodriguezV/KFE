@@ -5,4 +5,5 @@ export interface UserRepository {
     changeToken(username: string, newToken: string): Promise<User>;
     getUserByToken(token: string): Promise<User | null>;
     getUserByUsername(username: string): Promise<User | null>;
+    removeToken(username: string): Promise<void>;
 }

@@ -2,6 +2,7 @@ import { createBrowserRouter, Outlet } from "react-router-dom";
 import { ProfileProvider } from "../contexts/ProfileContext";
 import Login from '../../presentation/pages/Login/Login'
 import Home from "../../presentation/pages/Home/Home";
+import RouterProtection from "./RouterProtection";
 
 function Root() {
     return (
@@ -27,7 +28,7 @@ export class Router {
                 },
                 {
                     path: this.HOME,
-                    element: <Home />
+                    element: <RouterProtection child={<Home />} />
                 }
             ]
         }

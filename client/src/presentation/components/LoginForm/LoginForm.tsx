@@ -5,6 +5,8 @@ import { modules } from '../../../infrastructure/DI/DI';
 import { useNavigate } from 'react-router-dom';
 import { Router } from '../../../infrastructure/router/Router';
 import { useProfile } from '../../../infrastructure/contexts/ProfileContext';
+import Button from '../Button/Button';
+import { useState } from 'react';
 
 interface ILoginForm {
     username: string;
@@ -12,15 +14,21 @@ interface ILoginForm {
 }
 
 export default function LoginForm() {
+    const [load, isLoad] = useState(false);
     const nav = useNavigate();
     const profile = useProfile();
     const { register, handleSubmit, formState: { errors } } = useForm<ILoginForm>();
 
     const handle = async (data: ILoginForm) => {
-        const resp = await modules.user.loginUc.exec(data.username, data.password);
-        const user = await modules.user.getProfileUc.exec();
-        profile?.setUser(user.payload);
-        if (resp) nav(Router.HOME);
+        isLoad(true);
+        try {
+            const resp = await modules.user.loginUc.exec(data.username, data.password);
+            const user = await modules.user.getProfileUc.exec();
+            profile?.setUser(user.payload);
+            if (resp) nav(Router.HOME);
+        } finally {
+            isLoad(false);
+        }
     }
 
     return (
@@ -39,7 +47,7 @@ export default function LoginForm() {
                 register={register('password', { required: "Se requiere este campo" })}
                 error={errors.password}
             />
-            <button className='submit-btn' type='submit'>Iniciar sesión</button>
+            <Button type='submit' isLoad={load} text='Iniciar sesión' />
         </form>
     );
 }
