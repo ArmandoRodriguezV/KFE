@@ -1,0 +1,65 @@
+import type { Request, Response } from "express";
+import type { CreateNewOrderUc } from "../../application/CreateNewOrderUc.js";
+import { apiResponse } from "../../../../infrastructure/responses/Responses.js";
+import type { GetAllOrdersUc } from "../../application/GetAllOrdersUc.js";
+import type { AddProductForOrderUc } from "../../application/AddProductForOrderUc.js";
+import type { UpdateProductOrderUc } from "../../application/UpdateProductOrderUc.js";
+import type { GenerateAcountUc } from "../../application/GenerateAcountUc.js";
+
+export class OrderController {
+    constructor(
+        private createNewOrderUc: CreateNewOrderUc,
+        private getAllOrdersUc: GetAllOrdersUc,
+        private addProductForOrderUc: AddProductForOrderUc,
+        private updateProductOrderUc: UpdateProductOrderUc,
+        private generateAcountUc: GenerateAcountUc
+    ) { }
+
+    createNewOrder = async (_req: Request, res: Response) => {
+        try {
+            await this.createNewOrderUc.exec();
+            return res.status(200).json(apiResponse.success("Orden generada"));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    getAllOrders = async (_req: Request, res: Response) => {
+        try {
+            const orders = await this.getAllOrdersUc.exec();
+            return res.status(200).json(apiResponse.success("", orders));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    addProductForOrder = async (req: Request, res: Response) => {
+        try {
+            const { order_id, product_id, amount } = req.body;
+            await this.addProductForOrderUc.exec(order_id, product_id, amount);
+            return res.status(200).json(apiResponse.success(`Orden ${order_id} actualizada`));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    updateProductOrder = async (req: Request, res: Response) => {
+        try {
+            const { order_id, product_id, amount } = req.body;
+            const message = await this.updateProductOrderUc.exec(order_id, product_id, amount);
+            return res.status(200).json(apiResponse.success(message ? message : `Orden ${order_id} actualizada, producto modificado`));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    generateAcount = async (req: Request, res: Response) => {
+        try {
+            const { id } = req.query;
+            const acount = await this.generateAcountUc.exec(Number(id));
+            return res.status(200).json(apiResponse.success("Cuenta", acount));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+}

@@ -1,20 +1,19 @@
+import { AddProductForOrderUc } from "../../modules/order/application/AddProductForOrderUc.js";
+import { CreateNewOrderUc } from "../../modules/order/application/CreateNewOrderUc.js";
+import { GenerateAcountUc } from "../../modules/order/application/GenerateAcountUc.js";
+import { GetAllOrdersUc } from "../../modules/order/application/GetAllOrdersUc.js";
+import { UpdateProductOrderUc } from "../../modules/order/application/UpdateProductOrderUc.js";
+import { OrderController } from "../../modules/order/infrastructure/http/OrderController.js";
+import { OrderRepositoryMySQL } from "../../modules/order/infrastructure/persistence/OrderRepositoryMySQL.js";
 import { AddNewProductUc } from "../../modules/product/application/AddNewProdcutUc.js";
 import { GetAllProductsUc } from "../../modules/product/application/GetAllProductsUc.js";
 import { GetProductByIdYc } from "../../modules/product/application/GetProductByIdUc.js";
 import { ProductController } from "../../modules/product/infrastructure/http/ProductController.js";
 import { ProductRepositoryMySQL } from "../../modules/product/infrastructure/persistence/ProductRepositoryMySQL.js";
-import { GetUserByUsernameUc } from "../../modules/user/application/GetUserByUsernameUc.js";
-import { LoginUc } from "../../modules/user/application/LoginUc.js";
-import { LogoutUc } from "../../modules/user/application/LogoutUc.js";
-import { RegisterUc } from "../../modules/user/application/RegisterUc.js";
-import { ValidateSessionUc } from "../../modules/user/application/ValidateSessionUc.js";
-import { UserController } from "../../modules/user/infrastructure/http/UserController.js";
-import { UserRepositoryMySQL } from "../../modules/user/infrastructure/persistence/UserRepositoryMySQL.js";
-import { Auth } from "../../modules/user/infrastructure/security/Auth.js";
 
 // Repositories
 const productRepo = new ProductRepositoryMySQL();
-const userRepo = new UserRepositoryMySQL();
+const orderRepo = new OrderRepositoryMySQL();
 
 // Use Cases
 /* ====== Product ====== */
@@ -22,23 +21,22 @@ const addNewProductUc = new AddNewProductUc(productRepo);
 const getAllProductsUc = new GetAllProductsUc(productRepo);
 const getProductById = new GetProductByIdYc(productRepo);
 
-/* ====== Auth ====== */
-const validateSessionUc = new ValidateSessionUc(userRepo);
-const loginUc = new LoginUc(userRepo);
-const registerUc = new RegisterUc(userRepo);
-const logoutUc = new LogoutUc(userRepo);
-/* ====== USER ====== */
-const getUserByUsernameUc = new GetUserByUsernameUc(userRepo);
+/* ====== Order ====== */
+const createNewOrderUc = new CreateNewOrderUc(orderRepo);
+const getAllOrdersUc = new GetAllOrdersUc(orderRepo);
+const addProductForOrderUc = new AddProductForOrderUc(orderRepo, productRepo);
+const updateProductOrderUc = new UpdateProductOrderUc(orderRepo, productRepo);
+const generateAcountUc = new GenerateAcountUc(orderRepo);
 
 // Controllers
 const productController = new ProductController(addNewProductUc, getAllProductsUc, getProductById);
-
-const userController = new UserController(loginUc, registerUc, getUserByUsernameUc, logoutUc);
-const auth = new Auth(validateSessionUc);
+const orderController = new OrderController(
+    createNewOrderUc, getAllOrdersUc, addProductForOrderUc,
+    updateProductOrderUc, generateAcountUc
+);
 
 // Exports
 export {
     productController,
-    userController,
-    auth
+    orderController
 }
