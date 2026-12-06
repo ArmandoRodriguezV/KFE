@@ -5,14 +5,18 @@ import type { GetAllOrdersUc } from "../../application/GetAllOrdersUc.js";
 import type { AddProductForOrderUc } from "../../application/AddProductForOrderUc.js";
 import type { UpdateProductOrderUc } from "../../application/UpdateProductOrderUc.js";
 import type { GenerateAcountUc } from "../../application/GenerateAcountUc.js";
+import type { UpdateOrderStateUc } from "../../application/UpdateOrderStateUc.js";
+import type { GetOrderUc } from "../../application/GetOrderUc.js";
 
 export class OrderController {
     constructor(
         private createNewOrderUc: CreateNewOrderUc,
         private getAllOrdersUc: GetAllOrdersUc,
+        private getOrderUc: GetOrderUc,
         private addProductForOrderUc: AddProductForOrderUc,
         private updateProductOrderUc: UpdateProductOrderUc,
-        private generateAcountUc: GenerateAcountUc
+        private generateAcountUc: GenerateAcountUc,
+        private updateOrderStateUc: UpdateOrderStateUc
     ) { }
 
     createNewOrder = async (_req: Request, res: Response) => {
@@ -28,6 +32,16 @@ export class OrderController {
         try {
             const orders = await this.getAllOrdersUc.exec();
             return res.status(200).json(apiResponse.success("", orders));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    getOrder = async (req: Request, res: Response) => {
+        try {
+            const { id } = req.query;
+            const order = await this.getOrderUc.exec(Number(id));
+            return res.status(200).json(apiResponse.success(`Orden ${id}`, order));
         } catch (err) {
             return res.status(500).json(apiResponse.error((err as Error).message));
         }
@@ -58,6 +72,16 @@ export class OrderController {
             const { id } = req.query;
             const acount = await this.generateAcountUc.exec(Number(id));
             return res.status(200).json(apiResponse.success("Cuenta", acount));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    updateOrderState = async (req: Request, res: Response) => {
+        try {
+            const { order_id, state } = req.body;
+            await this.updateOrderStateUc.exec(Number(order_id), String(state));
+            return res.status(200).json(apiResponse.success("La cuenta se ha finalizado"));
         } catch (err) {
             return res.status(500).json(apiResponse.error((err as Error).message));
         }

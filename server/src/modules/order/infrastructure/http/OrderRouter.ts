@@ -5,8 +5,10 @@ const orderRouter = Router();
 
 orderRouter.post("/create", orderController.createNewOrder);
 orderRouter.get("/all", orderController.getAllOrders);
+orderRouter.get("/order", orderController.getOrder);
 orderRouter.post("/add-product", orderController.addProductForOrder);
 orderRouter.put("/update-product", orderController.updateProductOrder);
 orderRouter.get("/acount", orderController.generateAcount);
+orderRouter.patch("/finally", orderController.updateOrderState);
 
 export default orderRouter;

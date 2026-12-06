@@ -25,6 +25,14 @@ export class OrderRepositoryMySQL implements OrderRepository {
             `, [orderD.order_id, orderD.product_id, orderD.quantity, orderD.unit_price]);
     }
 
+    async getOrder(id: number): Promise<Order> {
+        const [rows]: any[] = await db.query(`
+            SELECT * FROM orders WHERE id = ?
+            `, [id]);
+
+        return rows[0];
+    }
+
     async removeProductForOrder(orderD: OrderDetail): Promise<void> {
         await db.query(`
             DELETE FROM order_detail WHERE order_id = ? AND product_id = ?
@@ -58,5 +66,13 @@ export class OrderRepositoryMySQL implements OrderRepository {
             `, [id]);
 
         return rows;
+    }
+
+    async updateOrder(order: Order): Promise<void> {
+        await db.query(`
+            UPDATE orders
+            SET state = ?
+            WHERE id = ?
+            `, [order.state, order.id]);
     }
 }
