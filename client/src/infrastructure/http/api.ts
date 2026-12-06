@@ -1,28 +1,12 @@
 import axios from "axios";
-import { getToken } from "../storage/storage";
 
-export const api = axios.create({
-    baseURL: "http://localhost:3000"
+const API_URL = import.meta.env.VITE_API_URL;
+
+const api = axios.create({
+    baseURL: API_URL,
+    headers: {
+        'Content-Type': 'application/json'
+    }
 });
 
-api.interceptors.request.use(
-    config => {
-        const token = getToken();
-        if (token)
-            config.headers.Authorization = `Bearer ${token}`;
-        return config;
-    },
-    err => {
-        return Promise.reject(err);
-    }
-);
-
-api.interceptors.response.use(
-    response => response,
-    err => {
-        if (err.response?.data)
-            return Promise.reject(err.response.data);
-
-        return Promise.reject({ message: "No se pudo conectar con el servidor", status: 503 });
-    }
-);
+export default api;
