@@ -7,10 +7,12 @@
 | GET | /product/all | Obtiene todos los productos
 | GET | /product/find?id=(id) | Busca un producto a partir de su ID |
 
-### Modulo de usuarios (User)
+### Módulo de órdenes (Order)
+
 | Método | Endpoint | Descripción |
-|-|-|-|
-|POST| /user/login | Le da accessos a un usuario en especifico a partir de un token |
-|POST| /user/register | Genera un usuario nuevo|
-|GET| /user/find?username=(username) | Regresa información de un usuario |
-|DELETE| /user/logout | Cierra la sesión del usuario |
+|---|---|---|
+| POST | /order/create | Crea una nueva orden |
+| GET | /order/all | Obtiene todas las órdenes |
+| POST | /order/add-product | Añade un producto a una orden |
+| PUT | /order/update-product | Actualiza la cantidad de un producto dentro de una orden |
+| GET | /order/acount?id=(id) | Genera la cuenta final de una orden a partir de su ID |
