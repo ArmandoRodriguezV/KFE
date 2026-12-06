@@ -1,0 +1,68 @@
+.ProductCard {
+    overflow: auto;
+    width: calc(100% - 22px);
+    height: 198px;
+    padding: 10px;
+
+    border: 1px solid var(--color-2);
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+    transition: .3s;
+}
+
+.ProductCard.active {
+    width: calc(100% - 28px);
+    height: 192px;
+    border: 4px solid #67ff67;
+}
+
+.ProductCard .p-info {
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ProductCard .p-info .name {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.ProductCard .p-info .category {
+    font-weight: 100;
+    font-size: 1rem;
+}
+
+.ProductCard .p-info .price {
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.ProductCard .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+
+    p {
+        font-weight: bold;
+        font-size: 2rem;
+    }
+
+    button {
+        cursor: pointer;
+        font-size: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        border-radius: 5px;
+        border: none;
+        background: var(--color-2);
+    }
+
+    button:hover {
+        background: var(--color-2);
+    }
+}

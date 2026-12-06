@@ -5,7 +5,7 @@ export class AddNewProductUc {
         private productRepo: ProductRepository
     ) { }
 
-    async exec(name: string, description: string, price: number) {
-        await this.productRepo.addNewProduct({ name, description, price });
+    async exec(name: string, category: string, price: number) {
+        await this.productRepo.addNewProduct({ name, category, price });
     }
 }

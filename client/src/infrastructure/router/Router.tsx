@@ -1,15 +1,15 @@
 import { createBrowserRouter, Outlet } from "react-router-dom";
-import { ProfileProvider } from "../contexts/ProfileContext";
 import Login from '../../presentation/pages/Login/Login'
 import Home from "../../presentation/pages/Home/Home";
 import RouterProtection from "./RouterProtection";
+import { NotificationsProvider } from "../contexts/NotificationsContext";
 
 function Root() {
     return (
         <>
-            <ProfileProvider>
+            <NotificationsProvider>
                 <Outlet />
-            </ProfileProvider>
+            </NotificationsProvider>
         </>
     );
 }

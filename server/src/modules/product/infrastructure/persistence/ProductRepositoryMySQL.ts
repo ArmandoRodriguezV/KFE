@@ -5,9 +5,9 @@ import type { ProductRepository } from "../../domain/repositories/ProductReposit
 export class ProductRepositoryMySQL implements ProductRepository {
     async addNewProduct(product: Product): Promise<void> {
         await db.query(`
-            INSERT INTO product (name, description, price) 
+            INSERT INTO product (name, category, price) 
             VALUES (?, ?, ?)
-        `, [product.name, product.description, product.price]);
+        `, [product.name, product.category, product.price]);
     }
 
     async getProductById(id: number): Promise<Product> {
@@ -20,7 +20,7 @@ export class ProductRepositoryMySQL implements ProductRepository {
 
     async getAllProducts(): Promise<Product[]> {
         const [rows]: any[] = await db.execute(`
-            SELECT * FROM product
+            SELECT * FROM product ORDER BY category ASC
             `);
 
         return rows;

@@ -13,8 +13,8 @@ export class ProductController {
 
     addNewProduct = async (req: Request, res: Response) => {
         try {
-            const { name, description, price } = req.body;
-            await this.addNewProductUc.exec(name, description, price);
+            const { name, category, price } = req.body;
+            await this.addNewProductUc.exec(name, category, price);
             return res.status(200).json(apiResponse.success("Producto agregado"));
         } catch (err) {
             return res.status(500).json(apiResponse.error((err as Error).message));
