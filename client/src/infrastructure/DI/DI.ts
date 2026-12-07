@@ -1,16 +1,20 @@
+import { CreateFinalAcountUc } from "../../application/acount/CreateFinalAcountUc";
 import { AddOrderDetailUc } from "../../application/order/AddOrderDetailUc";
 import { CreateNewOrderUc } from "../../application/order/CreateNewOrderUc";
 import { GetAllOrdersUc } from "../../application/order/GetAllOrdersUc";
 import { GetOrderDetailByOrderIdUc } from "../../application/order/GetOrderDetailByOrderIdUc";
 import { GetOrderUc } from "../../application/order/GetOrderUc";
 import { UpdateOrderDetailUc } from "../../application/order/UpdateOrderDetailUc";
+import { UpdateOrderStateUc } from "../../application/order/UpdateOrderStateUc";
 import { GetAllProductsUc } from "../../application/product/GetAllProductsUc";
+import { AcountRepositoryImpl } from "../modules/acount/AcountRepositoryImpl";
 import { OrderRepositoryImpl } from "../modules/orders/OrderRepositoryImpl";
 import { ProductRepositoryImpl } from "../modules/product/ProductRepositoryImpl";
 
 // repositories
 const productRepo = new ProductRepositoryImpl();
 const orderRepo = new OrderRepositoryImpl();
+const acountRepo = new AcountRepositoryImpl();
 
 // Use cases
 // == Products ==
@@ -23,6 +27,10 @@ const getAllOrdersUc = new GetAllOrdersUc(orderRepo);
 const getOrderDetailByOrderIdUc = new GetOrderDetailByOrderIdUc(orderRepo);
 const updateOrderDetailUc = new UpdateOrderDetailUc(orderRepo);
 const addOrderDetailUc = new AddOrderDetailUc(orderRepo);
+const updateOrderStateUc = new UpdateOrderStateUc(orderRepo)
+
+// == Acount ==
+const createFinalAcountUc = new CreateFinalAcountUc(acountRepo);
 
 export const modules = {
     product: {
@@ -34,6 +42,10 @@ export const modules = {
         getAllOrdersUc,
         getOrderDetailByOrderIdUc,
         updateOrderDetailUc,
-        addOrderDetailUc
+        addOrderDetailUc,
+        updateOrderStateUc
+    },
+    acount: {
+        createFinalAcountUc
     }
 }

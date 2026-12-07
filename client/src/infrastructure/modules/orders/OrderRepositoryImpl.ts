@@ -1,4 +1,5 @@
 import type { ApiResponse } from "../../../domain/models/ApiResponse";
+import type { Order } from "../../../domain/models/Order";
 import type { OrderDetail } from "../../../domain/models/OrderDetail";
 import type { OrderRepository } from "../../../domain/repositories/OrderRepository";
 import api from "../../http/api";
@@ -20,7 +21,7 @@ export class OrderRepositoryImpl implements OrderRepository {
     }
 
     async getOrderDetailsByOrderId(id: number): Promise<ApiResponse> {
-        const { data } = await api.get(`/order/order_detail?order_id=${id}`);
+        const { data } = await api.get(`/order/order-detail?order_id=${id}`);
         return data;
     }
 
@@ -38,6 +39,14 @@ export class OrderRepositoryImpl implements OrderRepository {
             order_id: order.order_id,
             product_id: order.product_id,
             amount: order.quantity
+        });
+        return data;
+    }
+
+    async updateOrderState(order: Order): Promise<ApiResponse> {
+        const { data } = await api.patch(`/order/update-state`, {
+            order_id: order.id,
+            state: order.state,
         });
         return data;
     }

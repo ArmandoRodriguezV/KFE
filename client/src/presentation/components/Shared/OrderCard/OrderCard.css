@@ -16,9 +16,25 @@
     padding: 10px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-evenly;
     background: #ffffff22;
     border-bottom: 1px solid #ffffff18;
+}
+
+.OrderCard .order-state {
+    font-size: 1.25rem;
+}
+
+.OrderCard .order-state.paid {
+    color: var(--success);
+}
+
+.OrderCard .order-state.cancelled {
+    color: var(--error);
+}
+
+.OrderCard .order-state.pending {
+    color: var(--warn);
 }
 
 .OrderCard .order-num p {
@@ -35,7 +51,8 @@
 
 .OrderCard .product-card {
     width: 100%;
-    overflow-x: auto;
+    height: 100%;
+    overflow: auto;
     padding: 10px;
     box-sizing: border-box;
 }
@@ -91,21 +108,7 @@
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-
-    button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 25px;
-        cursor: pointer;
-        width: 25px;
-        border-radius: 100px;
-        background: var(--color-2);
-        padding: 5px;
-        border: none;
-        font-size: 1.5rem;
-    }
+    justify-content: space-around;
 }
 
 .OrderCard .product-card table td .delete-btn {
@@ -114,18 +117,4 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
-    button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 30px;
-        width: 100%;
-        cursor: pointer;
-        border-radius: 100px;
-        background: var(--error);
-        padding: 5px;
-        border: none;
-        font-size: 1.5rem;
-    }
 }

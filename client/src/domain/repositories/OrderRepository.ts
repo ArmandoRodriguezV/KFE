@@ -1,4 +1,5 @@
 import type { ApiResponse } from "../models/ApiResponse";
+import type { Order } from "../models/Order";
 import type { OrderDetail } from "../models/OrderDetail";
 
 export interface OrderRepository {
@@ -8,4 +9,5 @@ export interface OrderRepository {
     getOrderDetailsByOrderId(id: number): Promise<ApiResponse>;
     updateOrderDetail(order: OrderDetail): Promise<ApiResponse>;
     addOrderDetail(order: OrderDetail): Promise<ApiResponse>;
+    updateOrderState(order: Order): Promise<ApiResponse>;
 }

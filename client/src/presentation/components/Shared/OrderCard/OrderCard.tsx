@@ -3,20 +3,26 @@ import type { Order } from '../../../../domain/models/Order';
 import OrderCardVM from './OrderCardVM';
 import type { Product } from '../../../../domain/models/Product';
 import { BiPlus, BiMinus, BiTrash } from 'react-icons/bi';
+import IconBtn from '../../UI/IconBtn/IconBtn';
 
 interface IOrderCard {
     order: Order;
     products: Product[],
+    
 }
 
 export default function OrderCard(props: IOrderCard) {
-    const { ordersD, deleteProductForOrder, addProduct, subProduct } = OrderCardVM(props.order.id!);
+    const { ordersD, deleteProductForOrder, addProduct, subProduct } = OrderCardVM(props.order!);
 
     return (
         <div className='OrderCard'>
             <div className='order-num'>
                 <p className='order-title'>Orden #{props.order.id}</p>
-                <p className='order-title'>{props.order.state}</p>
+                <p className={`order-state ${props.order.state}`}>{
+                    props.order.state === "paid" ? 'pagado' :
+                        props.order.state === "cancelled" ? 'canelado' :
+                            props.order.state === "pending" && 'pendiente'
+                }</p>
             </div>
             <div className='product-card'>
                 <table>
@@ -34,23 +40,27 @@ export default function OrderCard(props: IOrderCard) {
                                 <td>{props.products.find(prod => prod.id == i.product_id!)?.name}</td>
                                 <td>
                                     <div className='update-quantity'>
-                                        <button
+                                        <IconBtn
+                                            disable={props.order.state == 'paid'}
                                             onClick={() => subProduct(i.product_id!, i.quantity!)}
-                                        ><BiMinus /></button>
+                                            icon={<BiMinus />}
+                                        />
                                         {i.quantity}
-                                        <button
+                                        <IconBtn
+                                            disable={props.order.state == 'paid'}
                                             onClick={() => addProduct(i.product_id!, i.quantity!)}
-                                        ><BiPlus /></button>
+                                            icon={<BiPlus />}
+                                        />
                                     </div>
                                 </td>
                                 <td>${Number(i.unit_price).toFixed(2)}</td>
                                 <td>
                                     <div className='delete-btn'>
-                                        <button
+                                        <IconBtn
+                                            disable={props.order.state == 'paid'}
                                             onClick={() => deleteProductForOrder(i.product_id!)}
-                                            className='trash'>
-                                            <BiTrash />
-                                        </button>
+                                            icon={<BiTrash />}
+                                        />
                                     </div>
                                 </td>
                             </tr>

@@ -15,7 +15,7 @@
 
   /* states */
   --success: #68ff68;
-  --war: #d4d42a;
+  --warn: #d4d42a;
   --error: #ff6161;
 }
 
@@ -27,6 +27,96 @@ main {
   background: var(--color-1);
   color: var(--color-3);
   justify-content: center;
+}
+
+button {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  width: 100%;
+  padding: 10px 40px 10px 15px;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: var(--color-1);
+  color: var(--color-3);
+  border: 1px solid var(--color-2);
+  border-radius: 10px;
+  outline: none;
+  transition: .2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237da6ff' viewBox='0 0 16 16'%3E%3Cpath d='M2 5l6 6 6-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+}
+
+select:hover {
+  border-color: var(--color-2-5);
+}
+
+select:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+select option {
+  background-color: var(--color-1);
+  color: var(--color-3);
+  padding: 10px;
+}
+
+select option:checked {
+  background-color: var(--color-2);
+  color: white;
+}
+
+select option:hover {
+  background-color: var(--color-2-5);
+  color: white;
+}
+
+.primary-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 100px;
+  background: var(--color-2);
+  transition: .2s;
+}
+
+.primary-button:hover {
+  background: var(--color-2-5);
+}
+
+.secondary-button {
+  padding: 10px 15px;
+  background: none;
+  color: var(--color-2);
+  border-radius: 100px;
+  border: 1px solid var(--color-2);
+  transition: .2s;
+}
+
+.secondary-button:hover {
+  color: var(--color-2-5);
+  border: 1px solid var(--color-2-5);
+}
+
+.primary-button:disabled {
+  background: #999 !important;
+  color: #ddd !important;
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}
+
+.secondary-button:disabled {
+  cursor: 1px solid #999 !important;
+  color: #ddd !important;
+  cursor: not-allowed !important;
+  opacity: 0.6;
 }
 
 .title {

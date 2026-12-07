@@ -3,10 +3,10 @@ import { modules } from "../../../../infrastructure/DI/DI"
 import { getCurrentId } from "../../../../infrastructure/store/CurrentOrder";
 
 export default function ProductCardMV(product_id: number) {
-    const { update } = useOrderUpdate();
+    const { update, order } = useOrderUpdate();
     const addProduct = async () => {
         const current_order = getCurrentId();
-        if (current_order <= 0) return;
+        if (current_order <= 0 || order?.state == 'paid') return;
         await modules.order.addOrderDetailUc.exec(current_order, product_id, 1);
         update();
     }
