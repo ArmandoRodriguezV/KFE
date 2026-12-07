@@ -1,12 +1,13 @@
 import type { Request, Response } from "express";
-import type { CreateNewOrderUc } from "../../application/CreateNewOrderUc.js";
 import { apiResponse } from "../../../../infrastructure/responses/Responses.js";
+import type { CreateNewOrderUc } from "../../application/CreateNewOrderUc.js";
 import type { GetAllOrdersUc } from "../../application/GetAllOrdersUc.js";
 import type { AddProductForOrderUc } from "../../application/AddProductForOrderUc.js";
 import type { UpdateProductOrderUc } from "../../application/UpdateProductOrderUc.js";
 import type { GenerateAcountUc } from "../../application/GenerateAcountUc.js";
 import type { UpdateOrderStateUc } from "../../application/UpdateOrderStateUc.js";
 import type { GetOrderUc } from "../../application/GetOrderUc.js";
+import type { GetOrderDetailByOrderIdUc } from "../../application/GetOrderDetailByOrderIdUc.js";
 
 export class OrderController {
     constructor(
@@ -16,7 +17,8 @@ export class OrderController {
         private addProductForOrderUc: AddProductForOrderUc,
         private updateProductOrderUc: UpdateProductOrderUc,
         private generateAcountUc: GenerateAcountUc,
-        private updateOrderStateUc: UpdateOrderStateUc
+        private updateOrderStateUc: UpdateOrderStateUc,
+        private getOrderDetailByOrderIdUc: GetOrderDetailByOrderIdUc
     ) { }
 
     createNewOrder = async (_req: Request, res: Response) => {
@@ -28,9 +30,10 @@ export class OrderController {
         }
     }
 
-    getAllOrders = async (_req: Request, res: Response) => {
+    getAllOrders = async (req: Request, res: Response) => {
         try {
-            const orders = await this.getAllOrdersUc.exec();
+            const { page, limit } = req.query;
+            const orders = await this.getAllOrdersUc.exec(Number(page), Number(limit));
             return res.status(200).json(apiResponse.success("", orders));
         } catch (err) {
             return res.status(500).json(apiResponse.error((err as Error).message));
@@ -82,6 +85,16 @@ export class OrderController {
             const { order_id, state } = req.body;
             await this.updateOrderStateUc.exec(Number(order_id), String(state));
             return res.status(200).json(apiResponse.success("La cuenta se ha finalizado"));
+        } catch (err) {
+            return res.status(500).json(apiResponse.error((err as Error).message));
+        }
+    }
+
+    getOrderDetailByOrderId = async (req: Request, res: Response) => {
+        try {
+            const { order_id } = req.query;
+            const orders = await this.getOrderDetailByOrderIdUc.exec(Number(order_id));
+            return res.status(200).json(apiResponse.success("", orders));
         } catch (err) {
             return res.status(500).json(apiResponse.error((err as Error).message));
         }

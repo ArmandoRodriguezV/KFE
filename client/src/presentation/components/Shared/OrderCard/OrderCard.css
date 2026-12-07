@@ -1,0 +1,131 @@
+.OrderCard {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    background: #ffffff0a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.OrderCard .order-num {
+    width: calc(100% - 20px);
+    min-height: 50px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff22;
+    border-bottom: 1px solid #ffffff18;
+}
+
+.OrderCard .order-num p {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.OrderCard .order-num .order-title {
+    font-size: 1.5rem;
+}
+
+.OrderCard .product-card {
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.OrderCard .product-card table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.OrderCard .product-card table td,
+.OrderCard .product-card table th {
+    padding: 12px 15px;
+}
+
+.OrderCard .product-card table thead {
+    background: #ffffff12;
+}
+
+.OrderCard .product-card table th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.OrderCard .product-card table td {
+    font-size: 0.95rem;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.OrderCard .product-card table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.OrderCard .product-card table tbody tr:hover {
+    background: #ffffff12;
+}
+
+.OrderCard .product-card table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.OrderCard .product-card table td:nth-child(2),
+.OrderCard .product-card table td:nth-child(3) {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.OrderCard .product-card table td .update-quantity {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 25px;
+        cursor: pointer;
+        width: 25px;
+        border-radius: 100px;
+        background: var(--color-2);
+        padding: 5px;
+        border: none;
+        font-size: 1.5rem;
+    }
+}
+
+.OrderCard .product-card table td .delete-btn {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 30px;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 100px;
+        background: var(--error);
+        padding: 5px;
+        border: none;
+        font-size: 1.5rem;
+    }
+}

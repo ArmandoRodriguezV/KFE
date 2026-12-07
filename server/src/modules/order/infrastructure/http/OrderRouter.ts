@@ -10,5 +10,6 @@ orderRouter.post("/add-product", orderController.addProductForOrder);
 orderRouter.put("/update-product", orderController.updateProductOrder);
 orderRouter.get("/acount", orderController.generateAcount);
 orderRouter.patch("/finally", orderController.updateOrderState);
+orderRouter.get("/order_detail", orderController.getOrderDetailByOrderId);
 
 export default orderRouter;

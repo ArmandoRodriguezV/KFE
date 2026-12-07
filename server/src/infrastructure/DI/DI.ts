@@ -2,6 +2,7 @@ import { AddProductForOrderUc } from "../../modules/order/application/AddProduct
 import { CreateNewOrderUc } from "../../modules/order/application/CreateNewOrderUc.js";
 import { GenerateAcountUc } from "../../modules/order/application/GenerateAcountUc.js";
 import { GetAllOrdersUc } from "../../modules/order/application/GetAllOrdersUc.js";
+import { GetOrderDetailByOrderIdUc } from "../../modules/order/application/GetOrderDetailByOrderIdUc.js";
 import { GetOrderUc } from "../../modules/order/application/GetOrderUc.js";
 import { UpdateOrderStateUc } from "../../modules/order/application/UpdateOrderStateUc.js";
 import { UpdateProductOrderUc } from "../../modules/order/application/UpdateProductOrderUc.js";
@@ -31,13 +32,14 @@ const updateProductOrderUc = new UpdateProductOrderUc(orderRepo, productRepo);
 const generateAcountUc = new GenerateAcountUc(orderRepo);
 const updateOrderStateUc = new UpdateOrderStateUc(orderRepo);
 const getOrderUc = new GetOrderUc(orderRepo);
+const getOrderDetailByOrderIdUc = new GetOrderDetailByOrderIdUc(orderRepo);
 
 // Controllers
 const productController = new ProductController(addNewProductUc, getAllProductsUc, getProductById);
 const orderController = new OrderController(
     createNewOrderUc, getAllOrdersUc, getOrderUc,
     addProductForOrderUc, updateProductOrderUc, generateAcountUc,
-    updateOrderStateUc,
+    updateOrderStateUc, getOrderDetailByOrderIdUc
 );
 
 // Exports

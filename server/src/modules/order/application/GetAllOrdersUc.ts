@@ -5,7 +5,7 @@ export class GetAllOrdersUc {
         private orderRepo: OrderRepository
     ) { }
 
-    async exec() {
-        return await this.orderRepo.getAllOrders();
+    async exec(page: number, limit: number) {
+        return await this.orderRepo.getAllOrders(page, limit);
     }
 }

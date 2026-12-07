@@ -11,9 +11,12 @@ export class OrderRepositoryMySQL implements OrderRepository {
             `);
     }
 
-    async getAllOrders(): Promise<Order[]> {
-        const [rows]: any[] = await db.execute(
-            `SELECT * FROM orders`
+    async getAllOrders(page: number, limit: number): Promise<Order[]> {
+        const offset = (page - 1) * limit;
+        const [rows]: any[] = await db.execute(`
+            SELECT * FROM orders
+            ORDER BY id DESC LIMIT ? OFFSET ?
+            `, [limit, offset]
         );
         return rows;
     }
@@ -74,5 +77,14 @@ export class OrderRepositoryMySQL implements OrderRepository {
             SET state = ?
             WHERE id = ?
             `, [order.state, order.id]);
+    }
+
+    async getOrderDetailByOrderId(id: number): Promise<OrderDetail[]> {
+        const [rows]: any[] = await db.execute(`
+            SELECT * FROM order_detail
+            WHERE order_id = ?
+            `, [id]);
+
+        return rows;
     }
 }

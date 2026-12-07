@@ -1,7 +1,7 @@
 import './Products.css';
-import type { Category, Product } from '../../../../domain/models/Product';
-import ProductCard from '../../../components/Shared/ProductCard/ProductCard';
-import ToggleBtn from '../../../components/UI/ToggleBtn/ToggleBtn';
+import type { Category, Product } from '../../../../../domain/models/Product';
+import ProductCard from '../../../../components/Shared/ProductCard/ProductCard';
+import ToggleBtn from '../../../../components/UI/ToggleBtn/ToggleBtn';
 import { useState } from 'react';
 
 interface IProducts {
