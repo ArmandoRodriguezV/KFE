@@ -3,13 +3,20 @@ import type { OrderState } from '../../../../../domain/models/Order';
 import OrderCard from '../../../../components/Shared/OrderCard/OrderCard';
 import type { Product } from '../../../../../domain/models/Product';
 import OrdersVM from './OrdersVM';
+import { useState } from 'react';
 
 interface IOrders {
     products: Product[];
 }
 
 export default function Orders(props: IOrders) {
-    const { createNewOrder, finaliceOrder, findSingleOrder, orders } = OrdersVM();
+    const { createNewOrder, finaliceOrder, findSingleOrder, orders, acount } = OrdersVM();
+    const [counter, setCount] = useState(0);
+    const counterHandle = (c: number) => {
+        setCount(c);
+    }
+
+    const selectState = counter <= 0;
 
     return (
         <div className='Orders'>
@@ -22,18 +29,22 @@ export default function Orders(props: IOrders) {
 
                 <button className='primary-button' onClick={createNewOrder}> Generar nueva orden </button>
                 <select
+                    disabled={selectState}
                     onChange={(e) => finaliceOrder(e.target.value as OrderState)}>
                     <option value="">Finalizar cuenta como</option>
-                    <option value="pending">Pendiente</option>
                     <option value="paid">Pagada</option>
                     <option value="cancelled">Cancelada</option>
                 </select>
             </div>
             <div className='order-container'>
                 {
-                    orders.map(i => (
-                        <OrderCard products={props.products} order={i} />
-                    ))
+                    orders.length > 0 ? orders.map(i => (
+                        <OrderCard
+                            total={acount[0] && acount[0]}
+                            counter={counterHandle}
+                            products={props.products}
+                            order={i} />
+                    )) : <p>No hay ordenes existentes</p>
                 }
             </div>
         </div>

@@ -8,4 +8,5 @@ export interface Acount {
     unit_price: number;
     subtotal: number;
     total: number;
+    total_products: number;
 }

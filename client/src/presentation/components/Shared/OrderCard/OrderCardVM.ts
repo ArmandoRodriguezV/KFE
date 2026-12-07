@@ -4,7 +4,7 @@ import { modules } from "../../../../infrastructure/DI/DI";
 import { useOrderUpdate } from "../../../../infrastructure/contexts/OrderUpdateContext";
 import type { Order } from "../../../../domain/models/Order";
 
-export default function OrderCardVM(order: Order) {
+export default function OrderCardVM(order: Order, counter: (c: number) => void) {
     const [ordersD, setOrdersD] = useState<OrderDetail[]>([]);
     const { update, setOrder } = useOrderUpdate();
 
@@ -16,6 +16,7 @@ export default function OrderCardVM(order: Order) {
         const data = await modules.order.getOrderDetailByOrderIdUc.exec(order.id!);
         setOrder(order);
         setOrdersD(data.payload);
+        counter(ordersD.length);
     }
 
     const deleteProductForOrder = async (product_id: number) => {

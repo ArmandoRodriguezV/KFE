@@ -17,18 +17,20 @@ export default function OrdersVM() {
     const generateAcount = async () => {
         const orderId = order?.id!;
         const data = await modules.acount.createFinalAcountUc.exec(orderId);
+        console.log(data.payload)
         setAcount(data.payload);
     }
 
     const finaliceOrder = async (state: OrderState) => {
         if (!state) return;
         await modules.order.updateOrderStateUc.exec(order?.id!, state);
+        await generateAcount();
         update();
     }
 
     const createNewOrder = async () => {
         await modules.order.createNewOrderUc.exec();
-        update();
+        await loadLastOrder();
     }
 
     const loadLastOrder = async () => {
@@ -37,7 +39,6 @@ export default function OrdersVM() {
             removeCurrentOrderId();
             return;
         }
-
         setOrders(data.payload);
         setCurrentOrderId(data.payload[0].id);
         update();
@@ -60,6 +61,7 @@ export default function OrdersVM() {
 
         setOrders([data.payload]);
         setCurrentOrderId(data.payload.id);
+        await generateAcount();
     };
 
     return { generateAcount, acount, createNewOrder, finaliceOrder, findSingleOrder, orders };

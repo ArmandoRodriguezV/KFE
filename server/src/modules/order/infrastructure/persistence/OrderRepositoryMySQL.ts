@@ -61,7 +61,8 @@ export class OrderRepositoryMySQL implements OrderRepository {
                 od.quantity,
                 od.unit_price,
                 (od.quantity * od.unit_price) AS subtotal,
-                SUM(od.quantity * od.unit_price) OVER() AS total
+                SUM(od.quantity * od.unit_price) OVER() AS total,
+                SUM(od.quantity) OVER() AS total_products
             FROM orders o
             INNER JOIN order_detail od ON o.id = od.order_id
             INNER JOIN product p ON od.product_id = p.id
