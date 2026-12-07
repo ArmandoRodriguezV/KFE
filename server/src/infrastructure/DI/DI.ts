@@ -11,6 +11,7 @@ import { OrderRepositoryMySQL } from "../../modules/order/infrastructure/persist
 import { AddNewProductUc } from "../../modules/product/application/AddNewProdcutUc.js";
 import { GetAllProductsUc } from "../../modules/product/application/GetAllProductsUc.js";
 import { GetProductByIdYc } from "../../modules/product/application/GetProductByIdUc.js";
+import { UpdateProductUc } from "../../modules/product/application/UpdateProductUc.js";
 import { ProductController } from "../../modules/product/infrastructure/http/ProductController.js";
 import { ProductRepositoryMySQL } from "../../modules/product/infrastructure/persistence/ProductRepositoryMySQL.js";
 
@@ -23,6 +24,7 @@ const orderRepo = new OrderRepositoryMySQL();
 const addNewProductUc = new AddNewProductUc(productRepo);
 const getAllProductsUc = new GetAllProductsUc(productRepo);
 const getProductById = new GetProductByIdYc(productRepo);
+const updateProductUc = new UpdateProductUc(productRepo);
 
 /* ====== Order ====== */
 const createNewOrderUc = new CreateNewOrderUc(orderRepo);
@@ -35,7 +37,9 @@ const getOrderUc = new GetOrderUc(orderRepo);
 const getOrderDetailByOrderIdUc = new GetOrderDetailByOrderIdUc(orderRepo);
 
 // Controllers
-const productController = new ProductController(addNewProductUc, getAllProductsUc, getProductById);
+const productController = new ProductController(
+    addNewProductUc, getAllProductsUc, getProductById,
+    updateProductUc);
 const orderController = new OrderController(
     createNewOrderUc, getAllOrdersUc, getOrderUc,
     addProductForOrderUc, updateProductOrderUc, generateAcountUc,

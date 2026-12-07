@@ -5,20 +5,17 @@ import { useOrderUpdate } from "../../../infrastructure/contexts/OrderUpdateCont
 
 export default function HomeVM() {
     const [products, setProducts] = useState<Product[]>([]);
-    const { update } = useOrderUpdate();
+    const { refresh } = useOrderUpdate();
 
     useEffect(() => {
-        reloadHome();
-    }, [update]);
-
-    const reloadHome = async () => {
-        await loadProducts();
-    };
+        console.log('updated') // No lo hace en el componente anterior
+        loadProducts();
+    }, [refresh]);
 
     const loadProducts = async () => {
         const data = await modules.product.getAllProductsUc.exec();
         setProducts(data.payload);
     }
 
-    return { products, reloadHome }
+    return { products }
 }

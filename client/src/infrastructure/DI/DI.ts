@@ -6,7 +6,9 @@ import { GetOrderDetailByOrderIdUc } from "../../application/order/GetOrderDetai
 import { GetOrderUc } from "../../application/order/GetOrderUc";
 import { UpdateOrderDetailUc } from "../../application/order/UpdateOrderDetailUc";
 import { UpdateOrderStateUc } from "../../application/order/UpdateOrderStateUc";
+import { AddNewProductUc } from "../../application/product/AddNewProductUc";
 import { GetAllProductsUc } from "../../application/product/GetAllProductsUc";
+import { UpdateProdcutUc } from "../../application/product/UpdateProdcutUc";
 import { AcountRepositoryImpl } from "../modules/acount/AcountRepositoryImpl";
 import { OrderRepositoryImpl } from "../modules/orders/OrderRepositoryImpl";
 import { ProductRepositoryImpl } from "../modules/product/ProductRepositoryImpl";
@@ -19,6 +21,8 @@ const acountRepo = new AcountRepositoryImpl();
 // Use cases
 // == Products ==
 const getAllProductsUc = new GetAllProductsUc(productRepo);
+const addNewProductUc = new AddNewProductUc(productRepo);
+const updateProductUc = new UpdateProdcutUc(productRepo);
 
 // == Orders ==
 const createNewOrderUc = new CreateNewOrderUc(orderRepo);
@@ -34,7 +38,9 @@ const createFinalAcountUc = new CreateFinalAcountUc(acountRepo);
 
 export const modules = {
     product: {
-        getAllProductsUc
+        getAllProductsUc,
+        addNewProductUc,
+        updateProductUc
     },
     order: {
         createNewOrderUc,

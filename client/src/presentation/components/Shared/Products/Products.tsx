@@ -1,11 +1,12 @@
 import './Products.css';
-import type { Category, Product } from '../../../../../domain/models/Product';
-import ProductCard from '../../../../components/Shared/ProductCard/ProductCard';
-import ToggleBtn from '../../../../components/UI/ToggleBtn/ToggleBtn';
+import type { Category, Product } from '../../../../domain/models/Product';
+import ProductCard from '../ProductCard/ProductCard';
+import ToggleBtn from '../../UI/ToggleBtn/ToggleBtn';
 import { useState } from 'react';
 
 interface IProducts {
-    products: Product[]
+    products: Product[];
+    isEditable?: boolean;
 }
 
 export default function Products(props: IProducts) {
@@ -34,7 +35,7 @@ export default function Products(props: IProducts) {
             </div>
             <div className='cataloge'>
                 {filteredProducts.map(i => (
-                    <ProductCard key={i.id} product={i} />
+                    <ProductCard isEditable={props.isEditable} key={i.id} product={i} />
                 ))}
             </div>
         </div>

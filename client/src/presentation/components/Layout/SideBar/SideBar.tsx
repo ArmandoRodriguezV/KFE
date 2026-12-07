@@ -1,15 +1,18 @@
 import './SideBar.css';
 import SideBarOption from '../../Shared/SideBarOption/SideBarOption';
 import { BiCart, BiChart, BiShoppingBag } from 'react-icons/bi';
+import { useNavigate } from 'react-router-dom';
+import { Router } from '../../../../infrastructure/router/Router';
 
 export default function SideBar() {
+    const nav = useNavigate();
     return (
         <div className='SideBar'>
             <p className='title'> KFE </p>
             <div className='actions'>
-                <SideBarOption icon={<BiCart />} text='POS' />
-                <SideBarOption icon={<BiShoppingBag />} text='Productos' />
-                <SideBarOption icon={<BiChart />} text='Dashboard' />
+                <SideBarOption onClick={() => nav(Router.HOME)} icon={<BiCart />} text='POS' />
+                <SideBarOption onClick={() => nav(Router.PRODUCTS)} icon={<BiShoppingBag />} text='Productos' />
+                <SideBarOption onClick={() => { }} icon={<BiChart />} text='Dashboard' />
             </div>
         </div>
     );

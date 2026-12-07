@@ -26,4 +26,11 @@ export class ProductRepositoryMySQL implements ProductRepository {
         return rows;
     }
 
+    async updateProduct(id: number, field: string, data: any): Promise<void> {
+        await db.query(`
+            UPDATE product
+            SET ${field} = ?
+            WHERE id = ?
+            `, [data, id]);
+    }
 }

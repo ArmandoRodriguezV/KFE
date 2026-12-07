@@ -4,13 +4,14 @@ import type { Order } from '../../domain/models/Order';
 interface UpdateContextType {
     update: () => void;
     order: Order | null;
+    refresh: boolean;
     setOrder: (order: Order | null) => void;
 }
 
 const OrderUpdateContext = createContext<UpdateContextType | null>(null);
 
 export function UpdateProvider({ children }: { children: React.ReactNode }) {
-    const [_refresh, setRefresh] = useState(false);
+    const [refresh, setRefresh] = useState(false);
     const [order, setCurrentOrder] = useState<Order | null>(null);
 
     const update = () => {
@@ -22,7 +23,7 @@ export function UpdateProvider({ children }: { children: React.ReactNode }) {
     };
 
     return (
-        <OrderUpdateContext.Provider value={{ update, order, setOrder }}>
+        <OrderUpdateContext.Provider value={{ update, order, setOrder, refresh }}>
             {children}
         </OrderUpdateContext.Provider>
     );

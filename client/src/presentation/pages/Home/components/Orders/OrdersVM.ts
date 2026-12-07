@@ -17,7 +17,6 @@ export default function OrdersVM() {
     const generateAcount = async () => {
         const orderId = order?.id!;
         const data = await modules.acount.createFinalAcountUc.exec(orderId);
-        console.log(data.payload)
         setAcount(data.payload);
     }
 
