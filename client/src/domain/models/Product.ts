@@ -1,7 +1,9 @@
+export type Category = 'food' | 'drink' | 'dessert' | 'bakery' | 'snack' | 'complement';
+
 export interface Product {
     id?: number;
     name?: string;
-    category?: 'food' | 'drink' | 'dessert' | 'bakery' | 'snack' | 'complement';
+    category?: Category;
     price?: number;
     state?: boolean;
     amount?: number;

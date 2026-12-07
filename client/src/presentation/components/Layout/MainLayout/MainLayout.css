@@ -1,0 +1,10 @@
+.MainLayout {
+    padding: 20px;
+    height: calc(100% - 40px);
+    width: calc(100% - 40px);
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    flex-direction: column;
+    gap: 10px;
+}

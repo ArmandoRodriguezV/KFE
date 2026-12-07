@@ -1,61 +1,7 @@
-.Home .products {
-    display: grid;
-    grid-template-columns: 5fr 2fr;
-}
-
-.Home .searcher {
-    padding: 20px;
-    outline: none;
-    border: none;
-    font-size: 1rem;
-    border-bottom: 1px solid var(--color-2);
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    background: #ffffff22;
-}
-
-.Home .products .product-list {
-    overflow: auto;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    justify-content: start;
-    overflow: auto;
-}
-
-.Home .products .product-list .category {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.Home .products .product-list .cards-container {
-    display: grid;
+.Home .container {
     width: 100%;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    align-content: start;
-}
-
-.Home .count {
-    padding: 10px;
-}
-
-.Home .count table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: Arial, sans-serif;
-
-    th {
-        background-color: var(--color-2);
-        padding: 12px;
-    }
-
-    td {
-        text-align: center;
-        padding: 10px;
-        border-bottom: 1px solid var(--color-2);
-    }
+    height: 100%;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    overflow: hidden;
 }
