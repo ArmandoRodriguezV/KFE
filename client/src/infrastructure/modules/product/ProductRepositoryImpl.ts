@@ -1,6 +1,6 @@
 
-import type { ApiResponse } from "../../../domain/models/ApiResponse";
-import type { Product } from "../../../domain/models/Product";
+import type { ApiResponse } from "../../../domain/models/shared/ApiResponse";
+import type { Product } from "../../../domain/models/product/Product";
 import type { ProductRepository } from "../../../domain/repositories/ProductRepository";
 import api from "../../http/api";
 

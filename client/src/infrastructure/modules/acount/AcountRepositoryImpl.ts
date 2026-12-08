@@ -1,4 +1,4 @@
-import type { ApiResponse } from "../../../domain/models/ApiResponse";
+import type { ApiResponse } from "../../../domain/models/shared/ApiResponse";
 import type { AcountRepository } from "../../../domain/repositories/AcountRepository";
 import api from "../../http/api";
 

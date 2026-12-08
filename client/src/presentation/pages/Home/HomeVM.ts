@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Product } from "../../../domain/models/Product";
+import type { Product } from "../../../domain/models/product/Product";
 import { modules } from "../../../infrastructure/DI/DI";
 import { useOrderUpdate } from "../../../infrastructure/contexts/OrderUpdateContext";
 
@@ -8,7 +8,6 @@ export default function HomeVM() {
     const { refresh } = useOrderUpdate();
 
     useEffect(() => {
-        console.log('updated') // No lo hace en el componente anterior
         loadProducts();
     }, [refresh]);
 

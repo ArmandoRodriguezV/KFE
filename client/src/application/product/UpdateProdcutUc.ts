@@ -1,4 +1,4 @@
-import type { Category } from "../../domain/models/Product";
+import type { Category } from "../../domain/models/product/Product";
 import type { ProductRepository } from "../../domain/repositories/ProductRepository";
 
 export class UpdateProdcutUc {

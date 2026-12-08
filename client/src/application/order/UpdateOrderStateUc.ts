@@ -1,4 +1,4 @@
-import type { OrderState } from "../../domain/models/Order";
+import type { OrderState } from "../../domain/models/order/Order";
 import type { OrderRepository } from "../../domain/repositories/OrderRepository";
 
 export class UpdateOrderStateUc {

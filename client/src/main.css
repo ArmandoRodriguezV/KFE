@@ -198,3 +198,52 @@ input[type="search"]::-webkit-search-cancel-button {
 *::-webkit-scrollbar-thumb:hover {
   background: #999;
 }
+
+/* TABLE */
+
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+table td,
+table th {
+  padding: 12px 15px;
+}
+
+table thead {
+  background: #ffffff12;
+}
+
+table th {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.65;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table td {
+  font-size: 0.95rem;
+  border-bottom: 1px solid #ffffff12;
+}
+
+table tbody tr {
+  transition: background 0.2s ease;
+}
+
+table tbody tr:hover {
+  background: #ffffff12;
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table td:nth-child(2),
+table td:nth-child(3) {
+  text-align: center;
+  white-space: nowrap;
+}

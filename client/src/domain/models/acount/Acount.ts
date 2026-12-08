@@ -1,4 +1,4 @@
-import type { OrderState } from "./Order";
+import type { OrderState } from "./order/Order";
 
 export interface Acount {
     order_id?: number;

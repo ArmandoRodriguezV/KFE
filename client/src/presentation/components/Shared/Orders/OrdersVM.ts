@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
-import type { Acount } from "../../../../../domain/models/Acount";
-import { useOrderUpdate } from "../../../../../infrastructure/contexts/OrderUpdateContext";
-import { modules } from "../../../../../infrastructure/DI/DI";
-import type { Order, OrderState } from "../../../../../domain/models/Order";
-import { getCurrentId, removeCurrentOrderId, setCurrentOrderId } from "../../../../../infrastructure/store/CurrentOrder";
+import { useOrderUpdate } from "../../../../infrastructure/contexts/OrderUpdateContext";
+import type { Acount } from "../../../../domain/models/acount/Acount";
+import type { Order, OrderState } from "../../../../domain/models/order/Order";
+import { modules } from "../../../../infrastructure/DI/DI";
+import { getCurrentId, removeCurrentOrderId, setCurrentOrderId } from "../../../../infrastructure/store/CurrentOrder";
 
 export default function OrdersVM() {
     const { order, update } = useOrderUpdate();
     const [acount, setAcount] = useState<Acount[]>([]);
     const [orders, setOrders] = useState<Order[]>([]);
+    const [allOrders, setAllOrders] = useState<Order[]>([]);
 
     useEffect(() => {
         findSingleOrder();
+        getAllOrdersUc();
     }, [update]);
 
     const generateAcount = async () => {
@@ -21,9 +23,12 @@ export default function OrdersVM() {
     }
 
     const finaliceOrder = async (state: OrderState) => {
-        if (!state) return;
-        await modules.order.updateOrderStateUc.exec(order?.id!, state);
+        if (!state || !order?.id) return;
+
+        await modules.order.updateOrderStateUc.exec(order.id, state);
         await generateAcount();
+        await getAllOrdersUc();
+        await findSingleOrder(order.id);
         update();
     }
 
@@ -41,6 +46,11 @@ export default function OrdersVM() {
         setOrders(data.payload);
         setCurrentOrderId(data.payload[0].id);
         update();
+    }
+
+    const getAllOrdersUc = async () => {
+        const data = await modules.order.getAllOrdersUc.exec(1, 100);
+        setAllOrders(data.payload);
     }
 
     const findSingleOrder = async (id: number = getCurrentId()) => {
@@ -61,7 +71,7 @@ export default function OrdersVM() {
         setOrders([data.payload]);
         setCurrentOrderId(data.payload.id);
         await generateAcount();
-    };
+    }
 
-    return { generateAcount, acount, createNewOrder, finaliceOrder, findSingleOrder, orders };
+    return { generateAcount, acount, createNewOrder, finaliceOrder, findSingleOrder, orders, allOrders, order };
 }

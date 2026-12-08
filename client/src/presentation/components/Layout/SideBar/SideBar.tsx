@@ -12,7 +12,7 @@ export default function SideBar() {
             <div className='actions'>
                 <SideBarOption onClick={() => nav(Router.HOME)} icon={<BiCart />} text='POS' />
                 <SideBarOption onClick={() => nav(Router.PRODUCTS)} icon={<BiShoppingBag />} text='Productos' />
-                <SideBarOption onClick={() => { }} icon={<BiChart />} text='Dashboard' />
+                <SideBarOption onClick={() => nav(Router.DASHBOARD)} icon={<BiChart />} text='Dashboard' />
             </div>
         </div>
     );

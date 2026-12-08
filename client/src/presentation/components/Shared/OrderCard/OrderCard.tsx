@@ -1,10 +1,10 @@
 import './OrderCard.css';
-import type { Order } from '../../../../domain/models/Order';
+import type { Order } from '../../../../domain/models/order/Order';
 import OrderCardVM from './OrderCardVM';
-import type { Product } from '../../../../domain/models/Product';
+import type { Product } from '../../../../domain/models/product/Product';
 import { BiPlus, BiMinus, BiTrash } from 'react-icons/bi';
 import IconBtn from '../../UI/IconBtn/IconBtn';
-import type { Acount } from '../../../../domain/models/Acount';
+import type { Acount } from '../../../../domain/models/acount/Acount';
 
 interface IOrderCard {
     order: Order;
@@ -48,8 +48,8 @@ export default function OrderCard(props: IOrderCard) {
                                             !finalized &&
                                             <IconBtn
                                                 disable={finalized}
-                                                onClick={() => subProduct(i.product_id!, i.quantity!)}
-                                                icon={<BiMinus />}
+                                                onClick={() => addProduct(i.product_id!, i.quantity!)}
+                                                icon={<BiPlus />}
                                             />
                                         }
                                         {i.quantity}
@@ -57,10 +57,11 @@ export default function OrderCard(props: IOrderCard) {
                                             !finalized &&
                                             <IconBtn
                                                 disable={finalized}
-                                                onClick={() => addProduct(i.product_id!, i.quantity!)}
-                                                icon={<BiPlus />}
+                                                onClick={() => subProduct(i.product_id!, i.quantity!)}
+                                                icon={<BiMinus />}
                                             />
                                         }
+
                                     </div>
                                 </td>
                                 <td>${Number(i.unit_price).toFixed(2)}</td>

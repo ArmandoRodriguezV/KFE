@@ -1,6 +1,6 @@
 import './ProductCard.css';
 import { useState } from 'react';
-import type { Category, Product } from '../../../../domain/models/Product';
+import type { Category, Product } from '../../../../domain/models/product/Product';
 import { BiPlus, BiPencil, BiUpload } from 'react-icons/bi';
 import ProductCardMV from './ProductCardMV';
 

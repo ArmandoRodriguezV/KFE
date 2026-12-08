@@ -1,5 +1,5 @@
-import type { ApiResponse } from "../models/ApiResponse";
-import type { Order } from "../models/Order";
+import type { ApiResponse } from "../models/shared/ApiResponse";
+import type { Order } from "../models/order/Order";
 import type { OrderDetail } from "../models/OrderDetail";
 
 export interface OrderRepository {

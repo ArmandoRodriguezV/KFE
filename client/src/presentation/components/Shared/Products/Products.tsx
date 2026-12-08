@@ -1,5 +1,5 @@
 import './Products.css';
-import type { Category, Product } from '../../../../domain/models/Product';
+import type { Category, Product } from '../../../../domain/models/product/Product';
 import ProductCard from '../ProductCard/ProductCard';
 import ToggleBtn from '../../UI/ToggleBtn/ToggleBtn';
 import { useState } from 'react';

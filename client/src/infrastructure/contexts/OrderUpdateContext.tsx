@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import type { Order } from '../../domain/models/Order';
+import type { Order } from '../../domain/models/order/Order';
 
 interface UpdateContextType {
     update: () => void;

@@ -1,5 +1,5 @@
-import type { ApiResponse } from "../../../domain/models/ApiResponse";
-import type { Order } from "../../../domain/models/Order";
+import type { ApiResponse } from "../../../domain/models/shared/ApiResponse";
+import type { Order } from "../../../domain/models/order/Order";
 import type { OrderDetail } from "../../../domain/models/OrderDetail";
 import type { OrderRepository } from "../../../domain/repositories/OrderRepository";
 import api from "../../http/api";

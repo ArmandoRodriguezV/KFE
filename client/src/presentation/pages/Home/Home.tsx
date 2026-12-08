@@ -3,7 +3,7 @@ import MainLayout from '../../components/Layout/MainLayout/MainLayout';
 import SideBar from '../../components/Layout/SideBar/SideBar';
 import HomeVM from './HomeVM';
 import Products from '../../components/Shared/Products/Products';
-import Orders from './components/Orders/Orders';
+import Orders from '../../components/Shared/Orders/Orders';
 
 export default function Home() {
     const { products } = HomeVM();

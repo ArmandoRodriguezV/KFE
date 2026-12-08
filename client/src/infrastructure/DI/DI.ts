@@ -1,4 +1,7 @@
 import { CreateFinalAcountUc } from "../../application/acount/CreateFinalAcountUc";
+import { GetHistoryUc } from "../../application/dashboard/GetHistoryUc";
+import { GetInfoByDateUc } from "../../application/dashboard/GetInfoByDateUc";
+import { GetRankingUc } from "../../application/dashboard/GetRankingUc";
 import { AddOrderDetailUc } from "../../application/order/AddOrderDetailUc";
 import { CreateNewOrderUc } from "../../application/order/CreateNewOrderUc";
 import { GetAllOrdersUc } from "../../application/order/GetAllOrdersUc";
@@ -10,6 +13,7 @@ import { AddNewProductUc } from "../../application/product/AddNewProductUc";
 import { GetAllProductsUc } from "../../application/product/GetAllProductsUc";
 import { UpdateProdcutUc } from "../../application/product/UpdateProdcutUc";
 import { AcountRepositoryImpl } from "../modules/acount/AcountRepositoryImpl";
+import { DashboardRepositoryImpl } from "../modules/dashboard/DashboardRepositoryImpl";
 import { OrderRepositoryImpl } from "../modules/orders/OrderRepositoryImpl";
 import { ProductRepositoryImpl } from "../modules/product/ProductRepositoryImpl";
 
@@ -17,6 +21,7 @@ import { ProductRepositoryImpl } from "../modules/product/ProductRepositoryImpl"
 const productRepo = new ProductRepositoryImpl();
 const orderRepo = new OrderRepositoryImpl();
 const acountRepo = new AcountRepositoryImpl();
+const dashboardRepo = new DashboardRepositoryImpl();
 
 // Use cases
 // == Products ==
@@ -36,6 +41,11 @@ const updateOrderStateUc = new UpdateOrderStateUc(orderRepo)
 // == Acount ==
 const createFinalAcountUc = new CreateFinalAcountUc(acountRepo);
 
+// == Dashboard == 
+const getRankingUc = new GetRankingUc(dashboardRepo);
+const getInfoByDateUc = new GetInfoByDateUc(dashboardRepo);
+const getHistoryUc = new GetHistoryUc(dashboardRepo);
+
 export const modules = {
     product: {
         getAllProductsUc,
@@ -53,5 +63,10 @@ export const modules = {
     },
     acount: {
         createFinalAcountUc
+    },
+    dashboard: {
+        getRankingUc,
+        getInfoByDateUc,
+        getHistoryUc
     }
 }

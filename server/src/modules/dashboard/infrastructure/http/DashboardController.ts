@@ -23,7 +23,6 @@ export class DashboardController {
     getInfoByDate = async (req: Request, res: Response) => {
         try {
             const { start, end } = req.query;
-            console.log(start)
             const data = await this.getInfoByDateUc.exec(new Date(start as string), new Date(end as string));
             return res.status(200).json(apiResponse.success("", data));
         } catch (err) {

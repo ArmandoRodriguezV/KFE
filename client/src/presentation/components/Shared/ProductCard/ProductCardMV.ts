@@ -1,4 +1,4 @@
-import type { Category } from "../../../../domain/models/Product";
+import type { Category } from "../../../../domain/models/product/Product";
 import { useOrderUpdate } from "../../../../infrastructure/contexts/OrderUpdateContext";
 import { modules } from "../../../../infrastructure/DI/DI"
 import { getCurrentId } from "../../../../infrastructure/store/CurrentOrder";

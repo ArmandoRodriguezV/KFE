@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
-import type { OrderDetail } from "../../../../domain/models/OrderDetail";
+import type { OrderDetail } from "../../../../domain/models/order/OrderDetail";
 import { modules } from "../../../../infrastructure/DI/DI";
 import { useOrderUpdate } from "../../../../infrastructure/contexts/OrderUpdateContext";
-import type { Order } from "../../../../domain/models/Order";
+import type { Order } from "../../../../domain/models/order/Order";
 
 export default function OrderCardVM(order: Order, counter: (c: number) => void) {
     const [ordersD, setOrdersD] = useState<OrderDetail[]>([]);
