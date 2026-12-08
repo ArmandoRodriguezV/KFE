@@ -1,3 +1,8 @@
+import { GetInfoByDateUc } from "../../modules/dashboard/application/GetInfoByDateUc.js";
+import { GetProductHistoryUc } from "../../modules/dashboard/application/GetProductHistoryUc.js";
+import { GetTheThreeBestUc } from "../../modules/dashboard/application/GetTheThreeBestUc.js";
+import { DashboardController } from "../../modules/dashboard/infrastructure/http/DashboardController.js";
+import { DashboardRepositoryMySQL } from "../../modules/dashboard/infrastructure/persistence/DashboardRepositoryMySQL.js";
 import { AddProductForOrderUc } from "../../modules/order/application/AddProductForOrderUc.js";
 import { CreateNewOrderUc } from "../../modules/order/application/CreateNewOrderUc.js";
 import { GenerateAcountUc } from "../../modules/order/application/GenerateAcountUc.js";
@@ -18,6 +23,7 @@ import { ProductRepositoryMySQL } from "../../modules/product/infrastructure/per
 // Repositories
 const productRepo = new ProductRepositoryMySQL();
 const orderRepo = new OrderRepositoryMySQL();
+const dashboardRepo = new DashboardRepositoryMySQL();
 
 // Use Cases
 /* ====== Product ====== */
@@ -36,18 +42,28 @@ const updateOrderStateUc = new UpdateOrderStateUc(orderRepo);
 const getOrderUc = new GetOrderUc(orderRepo);
 const getOrderDetailByOrderIdUc = new GetOrderDetailByOrderIdUc(orderRepo);
 
+/* ====== Dashboard ====== */
+const getTheThreeBestUc = new GetTheThreeBestUc(dashboardRepo);
+const getInfoByDateUc = new GetInfoByDateUc(dashboardRepo);
+const getProductHistoryUc = new GetProductHistoryUc(dashboardRepo);
+
 // Controllers
 const productController = new ProductController(
     addNewProductUc, getAllProductsUc, getProductById,
     updateProductUc);
+
 const orderController = new OrderController(
     createNewOrderUc, getAllOrdersUc, getOrderUc,
     addProductForOrderUc, updateProductOrderUc, generateAcountUc,
     updateOrderStateUc, getOrderDetailByOrderIdUc
 );
 
+const dashboardController = new DashboardController(
+    getTheThreeBestUc, getInfoByDateUc, getProductHistoryUc);
+
 // Exports
 export {
     productController,
-    orderController
+    orderController,
+    dashboardController
 }
